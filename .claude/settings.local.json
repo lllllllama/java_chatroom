@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(touch:*)",
+      "Bash(mkdir:*)",
+      "Bash(chmod:*)",
+      "Bash(./test_system.sh:*)",
+      "Bash(./test_compile.sh:*)",
+      "Bash(javac:*)",
+      "Bash(java:*)",
+      "Bash(powershell:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
