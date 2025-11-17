@@ -194,26 +194,42 @@ public class SimpleChatServer {
          * - 异常处理要安全，不能影响其他客户端
          */
         private void cleanup() {
+            // 从客户端集合中移除当前客户端（先移除，避免广播时发送给自己）
+            clients.remove(this);
+
             try {
                 // 如果用户已经成功登录，广播离开消息
                 if (username != null) {
                     System.out.println("👋 " + username + " 离开了聊天室");
-                    broadcastMessage("📢 " + username + " 离开了聊天室", this);
+                    broadcastMessage("📢 " + username + " 离开了聊天室", null);
                 }
+            } catch (Exception e) {
+                System.err.println("⚠️ 广播离开消息时出错: " + e.getMessage());
+            }
 
-                // 从客户端集合中移除当前客户端
-                // 这样后续的广播就不会再发送给这个已断开的客户端
-                clients.remove(this);
+            // 按顺序关闭网络资源
+            try {
+                if (out != null) {
+                    out.close();
+                }
+            } catch (Exception e) {
+                System.err.println("⚠️ 关闭输出流时出错: " + e.getMessage());
+            }
 
-                // 按顺序关闭网络资源
-                // 注意：关闭顺序很重要，先关闭流，再关闭Socket
-                if (out != null) out.close();      // 关闭输出流
-                if (in != null) in.close();        // 关闭输入流
-                if (socket != null) socket.close(); // 关闭Socket连接
+            try {
+                if (in != null) {
+                    in.close();
+                }
+            } catch (Exception e) {
+                System.err.println("⚠️ 关闭输入流时出错: " + e.getMessage());
+            }
 
-            } catch (IOException e) {
-                // 清理过程中的异常不应该影响其他客户端的正常运行
-                System.err.println("❌ 清理资源时出错: " + e.getMessage());
+            try {
+                if (socket != null && !socket.isClosed()) {
+                    socket.close();
+                }
+            } catch (Exception e) {
+                System.err.println("⚠️ 关闭Socket时出错: " + e.getMessage());
             }
         }
 
@@ -237,11 +253,17 @@ public class SimpleChatServer {
             // 遍历所有在线客户端
             for (ClientHandler client : clients) {
                 // 不向消息发送者发送消息（避免用户看到自己发送的消息）
-                if (client != sender) {
-                    // 向其他客户端发送消息
-                    // 注意：这里不检查客户端连接状态，如果客户端已断开会抛出异常
-                    // 异常会在客户端的run()方法中被捕获和处理
-                    client.out.println(message);
+                if (client != sender && client.out != null) {
+                    try {
+                        // 向其他客户端发送消息
+                        client.out.println(message);
+                        // 检查输出流是否有错误
+                        if (client.out.checkError()) {
+                            System.err.println("⚠️ 向客户端发送消息失败");
+                        }
+                    } catch (Exception e) {
+                        System.err.println("⚠️ 广播消息时出错: " + e.getMessage());
+                    }
                 }
             }
         }

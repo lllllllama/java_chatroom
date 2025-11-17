@@ -229,9 +229,17 @@ public class SimpleChatGUI extends JFrame {
             if (connected && out != null) {
                 out.println("exit");
             }
-            if (socket != null) socket.close();
+        } catch (Exception e) {
+            System.err.println("⚠️ 发送退出命令时出错: " + e.getMessage());
+        }
+
+        // 关闭所有资源
+        try {
+            if (out != null) out.close();
+            if (in != null) in.close();
+            if (socket != null && !socket.isClosed()) socket.close();
         } catch (IOException e) {
-            // 忽略关闭异常
+            System.err.println("⚠️ 关闭连接时出错: " + e.getMessage());
         }
 
         connected = false;
@@ -308,10 +316,19 @@ public class SimpleChatGUI extends JFrame {
     }
 
     private void appendMessage(String message, Color color) {
-        chatArea.setForeground(color);
-        chatArea.append(message);
-        chatArea.setForeground(Color.BLACK);
-        chatArea.setCaretPosition(chatArea.getDocument().getLength());
+        try {
+            // 保存当前颜色
+            Color originalColor = chatArea.getForeground();
+            // 设置新颜色并添加消息
+            chatArea.setForeground(color);
+            chatArea.append(message);
+            // 恢复原始颜色
+            chatArea.setForeground(originalColor);
+            // 自动滚动到最新消息
+            chatArea.setCaretPosition(chatArea.getDocument().getLength());
+        } catch (Exception e) {
+            System.err.println("⚠️ 添加消息时出错: " + e.getMessage());
+        }
     }
 
     public static void main(String[] args) {

@@ -61,11 +61,7 @@ java_chatroom/
 ├── 📄 SimpleChatServer.java     # 服务器主程序
 ├── 📄 SimpleChatClient.java     # 命令行客户端
 ├── 📄 SimpleChatGUI.java        # 图形界面客户端
-├── 📄 ARCHITECTURE_DIAGRAM.md   # 系统架构图
-├── 📄 GUI_CHAT_FLOW.md         # GUI聊天流程图
-├── 📄 LIFECYCLE_ELEGANT.md     # 优雅版生命周期图
-├── 📄 PROJECT_SUMMARY.md       # 项目总结文档
-└── 📄 CODE_FLOW_DIAGRAM.md     # 代码流程图
+└── 📄 README.md                 # 项目说明文档
 ```
 
 ---
@@ -91,26 +87,26 @@ java_chatroom/
 - **操作系统** - Windows / macOS / Linux
 - **内存** - 512MB+
 
-### ⚡ 一键启动
+### ⚡ 编译和运行
 
-#### 启动服务器
+#### 1. 编译所有Java文件
+```bash
+javac -encoding UTF-8 *.java
+```
+
+#### 2. 启动服务器
 ```bash
 java SimpleChatServer
 ```
 
-#### 启动GUI客户端
+#### 3. 启动GUI客户端
 ```bash
 java SimpleChatGUI
 ```
 
-#### 启动命令行客户端
+#### 4. 启动命令行客户端（可选）
 ```bash
 java SimpleChatClient
-```
-
-#### 使用Telnet客户端
-```bash
-telnet localhost 8888
 ```
 
 ### 🎮 使用流程
@@ -219,19 +215,6 @@ sequenceDiagram
 - **教学演示** - 编程教学案例
 - **技术原型** - 更复杂系统的基础
 
----
-
-## 📚 文档说明
-
-| 文档名称 | 描述 |
-|---------|------|
-| **[ARCHITECTURE_DIAGRAM.md](ARCHITECTURE_DIAGRAM.md)** | 详细的系统架构图 |
-| **[GUI_CHAT_FLOW.md](GUI_CHAT_FLOW.md)** | GUI聊天流程详解 |
-| **[LIFECYCLE_ELEGANT.md](LIFECYCLE_ELEGANT.md)** | 优雅版生命周期图 |
-| **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)** | 完整项目总结 |
-| **[CODE_FLOW_DIAGRAM.md](CODE_FLOW_DIAGRAM.md)** | 代码流程图解 |
-
----
 
 ## 🛡️ 故障排除
 
